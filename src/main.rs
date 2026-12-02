@@ -1,13 +1,38 @@
 mod days;
 
-use std::fs;
+use std::{env, fs};
 
-use days::day01;
+use days::{day01, day02};
+
+fn read_input(day: u32) -> String {
+    let path = format!(
+        "{}/src/days/day{:02}/input.txt",
+        env!("CARGO_MANIFEST_DIR"),
+        day
+    );
+    fs::read_to_string(&path).unwrap_or_else(|_| panic!("could not read {path}"))
+}
 
 fn main() {
-    let path = concat!(env!("CARGO_MANIFEST_DIR"), "/src/days/day01/input.txt");
-    let input = fs::read_to_string(path).expect("could not read src/days/day01/input.txt");
+    let day: u32 = match env::args().nth(1) {
+        Some(arg) => arg.parse().expect("day must be a number"),
+        None => 1,
+    };
 
-    println!("day 01 part 1: {}", day01::part1(input.lines().collect()));
-    println!("day 01 part 2: {}", day01::part2(input.lines().collect()));
+    let input = read_input(day);
+
+    match day {
+        1 => {
+            let lines: Vec<&str> = input.lines().collect();
+            println!("day 01 part 1: {}", day01::part1(lines.clone()));
+            println!("day 01 part 2: {}", day01::part2(lines));
+        }
+        2 => {
+            let lines: Vec<&str> = input.lines().collect();
+            println!("{}", lines[0]);
+            println!("day 02 part 1: {}", day02::part1(lines[0]));
+            println!("day 02 part 2: {}", day02::part2(lines[0]));
+        }
+        _ => panic!("day {day} not implemented"),
+    }
 }

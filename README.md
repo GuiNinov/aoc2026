@@ -3,7 +3,8 @@
 Solutions in Rust.
 
 ```sh
-cargo run          # run day 1 against src/days/day01/input.txt
+cargo run          # run the latest day
+cargo aoc 1        # run a specific day against src/days/dayNN/input.txt
 cargo test day01   # run the example tests of a day
 ```
 
