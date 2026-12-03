@@ -22,30 +22,6 @@ pub fn find_value(payload: Point, input: &Vec<&str>) -> Option<String> {
         .map(|&c| (c as char).to_string())
 }
 
-fn squared_distance(a: Point, b: Point) -> usize {
-    a.line.abs_diff(b.line).pow(2) + a.column.abs_diff(b.column).pow(2)
-}
-
-pub fn distances_match(p1: Point, p2: Point, p3: Point, p4: Point) -> bool {
-    let mut distances = [
-        squared_distance(p1, p2),
-        squared_distance(p1, p3),
-        squared_distance(p1, p4),
-        squared_distance(p2, p3),
-        squared_distance(p2, p4),
-        squared_distance(p3, p4),
-    ];
-    distances.sort();
-
-    let side = distances[0];
-    let diagonal = distances[4];
-
-    side > 0
-        && distances[0..4].iter().all(|&d| d == side)
-        && distances[4] == distances[5]
-        && diagonal == 2 * side
-}
-
 pub fn part1(input: Vec<&str>) -> usize {
     let lines = input[0].len();
     let columns = input.len();
