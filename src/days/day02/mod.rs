@@ -19,44 +19,37 @@ fn rearrange(program: &str) -> String {
         *counts.entry(c).or_insert(0) += 1;
     }
 
-    let r = 'r';
-    let v = 'v';
-    let b = 'b';
-    let g = 'g';
-    let y = 'y';
-    let o = 'o';
-
     let mut new_program: Vec<String> = Vec::new();
 
-    counts.get(&r).map(|k| {
+    counts.get(&'r').map(|k| {
         for _ in 0..*k {
-            new_program.push(r.to_string())
+            new_program.push('r'.to_string())
         }
     });
 
-    counts.get(&v).map(|k| {
+    counts.get(&'v').map(|k| {
         for _ in 0..*k {
-            new_program.push(v.to_string())
+            new_program.push('v'.to_string())
         }
     });
-    counts.get(&b).map(|k| {
+    counts.get(&'b').map(|k| {
         for _ in 0..*k {
-            new_program.push(b.to_string())
+            new_program.push('b'.to_string())
         }
     });
-    counts.get(&g).map(|k| {
+    counts.get(&'g').map(|k| {
         for _ in 0..*k {
-            new_program.push(g.to_string())
+            new_program.push('g'.to_string())
         }
     });
-    counts.get(&y).map(|k| {
+    counts.get(&'y').map(|k| {
         for _ in 0..*k {
-            new_program.push(y.to_string())
+            new_program.push('y'.to_string())
         }
     });
-    counts.get(&o).map(|k| {
+    counts.get(&'o').map(|k| {
         for _ in 0..*k {
-            new_program.push(o.to_string())
+            new_program.push('o'.to_string())
         }
     });
 
