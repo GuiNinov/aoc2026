@@ -2,7 +2,7 @@ mod days;
 
 use std::{env, fs};
 
-use days::{day01, day02, day03, day04};
+use days::{day01, day02, day03, day04, day05};
 
 fn read_input(day: u32) -> String {
     let path = format!(
@@ -42,6 +42,11 @@ fn main() {
             let lines: Vec<&str> = input.lines().collect();
             println!("day 04 part 1: {}", day04::part1(lines.clone()));
             println!("day 04 part 2: {}", day04::part2(lines));
+        }
+        5 => {
+            let lines: Vec<&str> = input.lines().collect();
+            println!("day 05 part 1: {}", day05::part1(lines.clone()));
+            println!("day 05 part 2: {}", day05::part2(lines));
         }
         _ => panic!("day {day} not implemented"),
     }
