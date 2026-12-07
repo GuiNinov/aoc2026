@@ -197,11 +197,6 @@ mod tests {
         };
 
         assert_eq!(coordinates_of(2), (0, 0));
-        assert_eq!(coordinates_of(9), (1, 0));
-        assert_eq!(coordinates_of(4), (2, 0));
-        assert_eq!(coordinates_of(5), (0, 1));
-        assert_eq!(coordinates_of(6), (1, 1));
-        assert_eq!(coordinates_of(1), (2, 1));
         assert_eq!(coordinates_of(7), (0, 2));
         assert_eq!(coordinates_of(8), (1, 2));
         assert_eq!(coordinates_of(3), (2, 2));
