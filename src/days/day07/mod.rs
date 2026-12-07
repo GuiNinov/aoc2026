@@ -17,7 +17,6 @@ impl Coordinates {
         Self::new(point.x + distance.x, point.y + distance.y)
     }
 
-    /// The midpoint between `p1` and `p2`.
     pub fn from_between(p1: Coordinates, p2: Coordinates) -> Self {
         Self::new((p1.x + p2.x) / 2, (p1.y + p2.y) / 2)
     }
